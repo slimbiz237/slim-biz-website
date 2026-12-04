@@ -2,6 +2,7 @@ import { Fragment, type ReactNode, useState, useEffect } from "react"
 import { useParams, Link } from "react-router"
 import { Calendar, Clock, ArrowLeft } from "lucide-react"
 import { NAVY, ORANGE, NAVY_DARK } from "../shared"
+import ProductCarousel, { type BlogProduct } from "../blog/ProductCarousel"
 
 type BlogPost = {
   title: string
@@ -13,6 +14,8 @@ type BlogPost = {
   body: string
   author: string
   img?: string
+  products?: BlogProduct[]
+  productsHeading?: string
 }
 
 function imgUrl(img?: string): string | undefined {
@@ -375,9 +378,46 @@ export default function BlogPostPage() {
             {post.excerpt}
           </p>
           <div className="border-t border-border mb-8" />
-          <div style={{ fontFamily: "'Inter', sans-serif" }}>
-            {renderArticleBody(post.body || post.excerpt, post.excerpt)}
-          </div>
+          {(() => {
+            const rawBody = post.body || post.excerpt
+            const hasProducts = post.products && post.products.length > 0
+            const marker = "{{products}}"
+            const markerIndex = hasProducts ? rawBody.indexOf(marker) : -1
+
+            const productsBlock = hasProducts ? (
+              <div className="mt-4 mb-10" key="products">
+                <h2
+                  className="text-foreground mt-10 mb-4 leading-tight"
+                  style={{
+                    fontFamily: "'Playfair Display', serif",
+                    fontSize: "1.75rem",
+                  }}
+                >
+                  {post.productsHeading || "Notre catalogue"}
+                </h2>
+                <ProductCarousel products={post.products!} />
+              </div>
+            ) : null
+
+            if (markerIndex === -1) {
+              return (
+                <div style={{ fontFamily: "'Inter', sans-serif" }}>
+                  {renderArticleBody(rawBody, post.excerpt)}
+                  {productsBlock}
+                </div>
+              )
+            }
+
+            const before = rawBody.slice(0, markerIndex)
+            const after = rawBody.slice(markerIndex + marker.length)
+            return (
+              <div style={{ fontFamily: "'Inter', sans-serif" }}>
+                {renderArticleBody(before, post.excerpt)}
+                {productsBlock}
+                {renderArticleBody(after, post.excerpt)}
+              </div>
+            )
+          })()}
           <div className="border-t border-border mt-12 pt-8 flex items-center justify-between">
             <span
               className="text-muted-foreground text-sm"
