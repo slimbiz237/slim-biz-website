@@ -14,6 +14,7 @@ import CareersPage from "./components/pages/CareersPage";
 import ConsultationPage from "./components/pages/ConsultationPage";
 import TrainingPage from "./components/pages/TrainingPage";
 import TrainingRegistrationPage from "./components/pages/TrainingRegistrationPage";
+import CarDropshippingPage from "./components/pages/CarDropshippingPage";
 import AdminPage from "./components/pages/AdminPage";
 
 export const router = createBrowserRouter([
@@ -39,6 +40,7 @@ export const router = createBrowserRouter([
       { path: "consultation",      Component: ConsultationPage },
       { path: "training",          Component: TrainingPage },
       { path: "training/register", Component: TrainingRegistrationPage },
+      { path: "car-dropshipping",  Component: CarDropshippingPage },
     ],
   },
 ]);

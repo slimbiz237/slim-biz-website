@@ -19,6 +19,7 @@ const ROUTES = {
   "/careers": "CareersPage.tsx",
   "/consultation": "ConsultationPage.tsx",
   "/training": "TrainingPage.tsx",
+  "/car-dropshipping": "CarDropshippingPage.tsx",
 }
 
 const esc = (value = "") =>
