@@ -2,6 +2,7 @@ backend:
   name: github
   repo: slimbiz237/slim-biz-website
   branch: main
+  # CMS edits are kept on feature branches; review and merge a pull request to publish.
   base_url: https://slimbiz-oauth.infoslimbiz.workers.dev
 
 media_folder: public/uploads
@@ -10,7 +11,7 @@ public_folder: /uploads
 collections:
   - name: blog
     label: Blog Posts
-    folder: src/content/blog
+    folder: content/blog
     create: true
     delete: true
     format: json
