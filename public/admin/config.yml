@@ -4,13 +4,15 @@ backend:
   branch: main
   base_url: https://slimbiz-oauth.infoslimbiz.workers.dev
 
+publish_mode: editorial_workflow
+
 media_folder: public/uploads
 public_folder: /uploads
 
 collections:
   - name: blog
     label: Blog Posts
-    folder: src/content/blog
+    folder: content/blog
     create: true
     delete: true
     format: json
