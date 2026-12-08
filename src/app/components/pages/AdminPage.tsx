@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { CheckCircle, Upload, Eye, EyeOff, Loader, ArrowLeft } from "lucide-react";
 import { Link } from "react-router";
 
@@ -62,14 +62,10 @@ export default function AdminPage() {
   const [form, setForm] = useState<FormState>(defaultForm());
   const [publishing, setPublishing] = useState(false);
   const [published, setPublished] = useState(false);
+  const [pullRequestUrl, setPullRequestUrl] = useState("");
   const [publishError, setPublishError] = useState("");
   const [showPreview, setShowPreview] = useState(false);
   const [imgError, setImgError] = useState(false);
-
-  useEffect(() => {
-    const saved = sessionStorage.getItem("gh_admin_token");
-    if (saved) { setToken(saved); setAuthenticated(true); }
-  }, []);
 
   const setField = (k: keyof FormState, v: string) => {
     if (k === "img") setImgError(false);
@@ -90,7 +86,6 @@ export default function AdminPage() {
         headers: { Authorization: `Bearer ${token}` },
       });
       if (res.ok) {
-        sessionStorage.setItem("gh_admin_token", token);
         setAuthenticated(true);
       } else {
         setTokenError("Invalid token or no access to this repository.");
@@ -106,66 +101,79 @@ export default function AdminPage() {
     if (publishing) return;
     setPublishing(true);
     setPublishError("");
-
     const postData = {
       title: form.title, date: form.date, category: form.category,
       tag: form.tag, readTime: form.readTime, author: form.author,
       img: form.img, excerpt: form.excerpt, body: form.body,
     };
-    const filename = `${form.slug}.json`;
-    const content = toBase64utf8(JSON.stringify(postData, null, 2));
-    const authToken = sessionStorage.getItem("gh_admin_token") || token;
-    const fileUrl = `https://api.github.com/repos/${REPO}/contents/${FOLDER}/${filename}`;
-
-    async function putFile(sha?: string) {
-      const body: Record<string, string> = {
-        message: `${sha ? "Update" : "Add"} blog post: ${form.title}`,
-        content,
-        branch: BRANCH,
-      };
-      if (sha) body.sha = sha;
-      return fetch(fileUrl, {
-        method: "PUT",
-        headers: { Authorization: `Bearer ${authToken}`, "Content-Type": "application/json" },
-        body: JSON.stringify(body),
-      });
-    }
-
-    let success = false;
+    const filePath = FOLDER + "/" + form.slug + ".json";
+    const headers = {
+      Authorization: "Bearer " + token,
+      Accept: "application/vnd.github+json",
+      "Content-Type": "application/json",
+      "X-GitHub-Api-Version": "2022-11-28",
+    };
+    const api = "https://api.github.com/repos/" + REPO;
     try {
-      let sha: string | undefined;
-      const check = await fetch(fileUrl, { headers: { Authorization: `Bearer ${authToken}` } });
-      if (check.ok) {
-        const data = await check.json();
-        sha = data.sha;
+      // Every article starts on a separate branch from main.
+      const baseRes = await fetch(api + "/git/ref/heads/" + BRANCH, { headers });
+      if (!baseRes.ok) throw new Error("Could not read main. Check repository access.");
+      const baseData = await baseRes.json();
+      const draftBranch = "blog/draft-" + form.slug + "-" + Date.now();
+      const branchRes = await fetch(api + "/git/refs", {
+        method: "POST", headers,
+        body: JSON.stringify({ ref: "refs/heads/" + draftBranch, sha: baseData.object.sha }),
+      });
+      if (!branchRes.ok) {
+        const error = await branchRes.json();
+        throw new Error(error.message || "Could not create a draft branch.");
       }
-
-      const res = await putFile(sha);
-      if (res.ok) {
-        success = true;
-      } else {
-        const err = await res.json();
-        if (typeof err.message === "string" && err.message.toLowerCase().includes("sha")) {
-          const retry = await fetch(fileUrl, { headers: { Authorization: `Bearer ${authToken}` } });
-          if (retry.ok) {
-            const retryData = await retry.json();
-            const res2 = await putFile(retryData.sha);
-            if (res2.ok) success = true;
-          }
-        }
-        if (!success) {
-          setPublishError(err.message || "Failed to publish. Check token has repo write permission.");
-        }
+      const encodedPath = filePath.split("/").map(encodeURIComponent).join("/");
+      let existingSha: string | undefined;
+      const checkRes = await fetch(api + "/contents/" + encodedPath + "?ref=" + encodeURIComponent(draftBranch), { headers });
+      if (checkRes.ok) {
+        const existing = await checkRes.json();
+        existingSha = existing.sha;
+      } else if (checkRes.status !== 404) {
+        throw new Error("Could not check whether this article already exists.");
       }
-    } catch {
-      setPublishError("Network error. Please try again.");
+      const fileBody: Record<string, string> = {
+        message: (existingSha ? "Update" : "Add") + " blog draft: " + form.title,
+        content: toBase64utf8(JSON.stringify(postData, null, 2)),
+        branch: draftBranch,
+      };
+      if (existingSha) fileBody.sha = existingSha;
+      const saveRes = await fetch(api + "/contents/" + encodedPath, {
+        method: "PUT", headers, body: JSON.stringify(fileBody),
+      });
+      if (!saveRes.ok) {
+        const error = await saveRes.json();
+        throw new Error(error.message || "Could not save the article to the draft branch.");
+      }
+      const prRes = await fetch(api + "/pulls", {
+        method: "POST", headers,
+        body: JSON.stringify({
+          title: "Blog draft: " + form.title,
+          head: draftBranch,
+          base: BRANCH,
+          draft: true,
+          body: [
+            "## Blog article draft", "",
+            "- **Article:** " + form.title,
+            "- **File:** " + filePath,
+            "- **Status:** Draft — not published.", "",
+            "Review the article content and SEO details before merging. Merging this pull request is the publishing step.",
+          ].join("\n"),
+        }),
+      });
+      const prData = await prRes.json();
+      if (!prRes.ok) throw new Error(prData.message || "Draft saved, but GitHub could not open the pull request.");
+      setPullRequestUrl(prData.html_url || "");
+      setPublished(true);
+    } catch (error) {
+      setPublishError(error instanceof Error ? error.message : "Unexpected error while creating the draft pull request.");
     } finally {
       setPublishing(false);
-    }
-
-    if (success) {
-      // Switch screens on the next tick, after the "publishing" state has rendered
-      setTimeout(() => setPublished(true), 0);
     }
   }
 
@@ -185,7 +193,7 @@ export default function AdminPage() {
         <div className="w-full max-w-md p-10 bg-white border border-gray-200 shadow-sm">
           <div className="w-8 h-1 mb-8" style={{ background: ORANGE }} />
           <h1 className="text-xl font-semibold text-gray-900 mb-1">Blog Admin</h1>
-          <p className="text-gray-400 text-sm mb-8">Enter your GitHub token to publish posts directly.</p>
+          <p className="text-gray-400 text-sm mb-8">Connect with a fine-grained GitHub token to submit articles as draft pull requests. Nothing is published automatically.</p>
           <div className="space-y-4">
             <div>
               <label className="block text-xs uppercase tracking-widest text-gray-400 mb-2">GitHub Personal Access Token</label>
@@ -211,9 +219,7 @@ export default function AdminPage() {
               <span>{validating ? "Connecting..." : "Connect to GitHub"}</span>
             </button>
           </div>
-          <p className="text-xs text-gray-300 mt-6 leading-relaxed">
-            Token requires <strong>repo</strong> write permission. Stored only in your browser session.
-          </p>
+          <p className="text-xs text-gray-400 mt-6 leading-relaxed">Use a fine-grained token limited to this repository: <strong>Contents: Read and write</strong>, <strong>Pull requests: Read and write</strong>, and Metadata read-only. The token stays in page memory and is not saved in browser storage. Revoke it when finished.</p>
         </div>
       </div>
     );
@@ -226,11 +232,9 @@ export default function AdminPage() {
           <CheckCircle size={52} className="mx-auto mb-5" style={{ color: NAVY }} />
           <h2 className="text-2xl font-semibold text-gray-900 mb-2">Published!</h2>
           <p className="text-gray-500 text-sm mb-1"><strong>{form.title}</strong></p>
-          <p className="text-gray-400 text-sm mb-8">
-            <span>Saved as </span>
-            <code className="bg-gray-100 px-1 py-0.5 text-xs">{form.slug}.json</code>
-            <span>. Cloudflare deploys in ~2 min. Posts appear after hard refresh.</span>
-          </p>
+          <p className="text-gray-500 text-sm mb-3">Your article is saved on a separate draft branch. It is not published and your live website has not changed.</p>
+          <p className="text-gray-400 text-xs mb-8">File: {FOLDER}/{form.slug}.json</p>
+          {pullRequestUrl && <a href={pullRequestUrl} target="_blank" rel="noreferrer" className="inline-block px-6 py-3 mb-6 text-white text-sm font-medium" style={{ background: NAVY }}>Review Draft Pull Request</a> }
           <div className="flex gap-3 justify-center">
             <button onClick={() => { setPublished(false); setImgError(false); setForm(defaultForm()); }}
               className="px-6 py-3 text-white text-sm font-medium" style={{ background: NAVY }}>
@@ -267,7 +271,7 @@ export default function AdminPage() {
             className="flex items-center gap-1.5 text-xs text-gray-500 px-3 py-2 border border-gray-200">
             <Eye size={13} /> <span>{showPreview ? "Hide" : "Preview"} JSON</span>
           </button>
-          <button onClick={() => { sessionStorage.removeItem("gh_admin_token"); setAuthenticated(false); setToken(""); }}
+          <button onClick={() => { setAuthenticated(false); setToken(""); setPullRequestUrl(""); }}
             className="text-xs text-gray-400 hover:text-gray-600 px-3 py-2">
             <span>Disconnect</span>
           </button>
@@ -359,12 +363,12 @@ export default function AdminPage() {
               {publishing ? (
                 <span key="publishing" className="flex items-center gap-2">
                   <Loader size={15} className="animate-spin" />
-                  <span>Publishing to GitHub...</span>
+                  <span>Creating draft branch and pull request...</span>
                 </span>
               ) : (
                 <span key="idle" className="flex items-center gap-2">
                   <Upload size={15} />
-                  <span>Publish Post</span>
+                  <span>Submit Draft for Review</span>
                 </span>
               )}
             </button>
