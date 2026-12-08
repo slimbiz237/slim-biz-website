@@ -230,7 +230,7 @@ export default function AdminPage() {
       <div key="published" translate="no" className="min-h-screen flex items-center justify-center notranslate" style={{ background: "#F7F8FC", fontFamily: "'Inter', sans-serif" }}>
         <div className="text-center max-w-md px-8">
           <CheckCircle size={52} className="mx-auto mb-5" style={{ color: NAVY }} />
-          <h2 className="text-2xl font-semibold text-gray-900 mb-2">Published!</h2>
+          <h2 className="text-2xl font-semibold text-gray-900 mb-2">Draft Submitted for Review</h2>
           <p className="text-gray-500 text-sm mb-1"><strong>{form.title}</strong></p>
           <p className="text-gray-500 text-sm mb-3">Your article is saved on a separate draft branch. It is not published and your live website has not changed.</p>
           <p className="text-gray-400 text-xs mb-8">File: {FOLDER}/{form.slug}.json</p>
