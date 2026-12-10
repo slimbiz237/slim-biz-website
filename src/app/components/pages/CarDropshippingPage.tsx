@@ -208,10 +208,14 @@ export default function CarDropshippingPage() {
             </div>
             <div className="relative">
               <div
-                className="w-full flex items-center justify-center"
-                style={{ height: 440, background: `${NAVY}08`, border: `1px solid ${NAVY}20` }}
+                className="w-full overflow-hidden"
+                style={{ height: 440, border: `1px solid ${NAVY}20` }}
               >
-                <Car size={120} style={{ color: NAVY, opacity: 0.25 }} />
+                <img
+                  src="/car-dropshipping-images/jetour-t2-dubai.jpg"
+                  alt="SUV sourced through SLIM BIZ's partner network, Dubai"
+                  className="w-full h-full object-cover"
+                />
               </div>
               <div className="absolute -bottom-6 -left-6 p-6 w-60" style={{ background: NAVY }}>
                 <p className="text-white text-xs tracking-wide uppercase mb-1" style={{ fontFamily: "'Inter', sans-serif" }}>
@@ -219,6 +223,32 @@ export default function CarDropshippingPage() {
                 </p>
                 <p className="text-white" style={{ fontFamily: "'Playfair Display', serif", fontSize: "2rem" }}>5</p>
               </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Direct buying in China & Dubai */}
+      <section className="py-24 lg:py-32" style={{ background: NAVY_DARK }}>
+        <div className="max-w-7xl mx-auto px-5 lg:px-10">
+          <div className="grid lg:grid-cols-2 gap-16 items-center">
+            <div
+              className="w-20 h-20 flex items-center justify-center order-last lg:order-first mx-auto lg:mx-0"
+              style={{ background: `${ORANGE}15`, border: `1px solid ${ORANGE}50` }}
+            >
+              <Car size={36} style={{ color: ORANGE }} />
+            </div>
+            <div>
+              <SectionTag label="Buying Directly in China or Dubai" />
+              <h2 className="text-3xl lg:text-4xl text-white mb-6" style={{ fontFamily: "'Playfair Display', serif" }}>
+                Prefer to Buy It Yourself? We Can Still Help.
+              </h2>
+              <p className="mb-4 leading-relaxed" style={{ fontFamily: "'Inter', sans-serif", color: "rgba(255,255,255,0.65)" }}>
+                Beyond our main dropshipping service, SLIM BIZ can also assist clients who want to purchase a vehicle directly in <strong style={{ color: "white" }}>China</strong> or <strong style={{ color: "white" }}>Dubai</strong> — for example, helping you identify and connect with a seller in those markets.
+              </p>
+              <p className="leading-relaxed" style={{ fontFamily: "'Inter', sans-serif", color: "rgba(255,255,255,0.65)" }}>
+                In this arrangement, the car is bought in your name, and <strong style={{ color: "white" }}>you are the one responsible for shipping and customs clearance</strong> once it arrives in Cameroon — unlike our main service, where our partners handle clearance before the car reaches us. Get in touch to discuss whether this option fits what you're looking for.
+              </p>
             </div>
           </div>
         </div>

@@ -2,23 +2,25 @@ import { useState, useEffect } from "react";
 import { Link, useLocation, Outlet } from "react-router";
 import {
   Menu, X, Phone, Mail, MapPin, MessageCircle,
-  Facebook, Instagram, Linkedin, Globe, ArrowRight,
+  Facebook, Instagram, Linkedin, Globe, ArrowRight, ChevronDown,
 } from "lucide-react";
 import { ImageWithFallback } from "@/app/components/figma/ImageWithFallback";
 import logoSrc from "@/imports/Business_logo-1.jpg";
 import { NAVY, ORANGE, NAVY_DARK, ORANGE_HVR, NAVY_MID, SERVICES } from "./shared";
 import { LanguageProvider, useLang, type Lang } from "@/app/contexts/LanguageContext";
 
-const NAV_LINKS = [
+const NAV_LINKS: { label: string; href: string; children?: { label: string; href: string }[] }[] = [
   { label: "Home",         href: "/" },
   { label: "About",        href: "/about" },
   { label: "Services",     href: "/services" },
   { label: "Portfolio",    href: "/portfolio" },
   { label: "Pricing",      href: "/pricing" },
   { label: "Training",     href: "/training" },
-  { label: "Car Import",   href: "/car-dropshipping" },
   { label: "Blog",         href: "/blog" },
-  { label: "Testimonials", href: "/testimonials" },
+  {
+    label: "Testimonials", href: "/testimonials",
+    children: [{ label: "Car Dropshipping", href: "/car-dropshipping" }],
+  },
   { label: "Contact",      href: "/contact" },
 ];
 
@@ -117,21 +119,63 @@ function Navbar() {
         <div className="text-white"><Logo /></div>
 
         <nav className="hidden lg:flex items-center gap-1">
-          {NAV_LINKS.map((l) => (
-            <Link
-              key={l.href}
-              to={l.href}
-              className="px-3.5 py-2 text-sm tracking-wide transition-colors duration-200"
-              style={{
-                fontFamily: "'Inter', sans-serif",
-                color: isActive(l.href) ? ORANGE : "rgba(255,255,255,0.8)",
-              }}
-              onMouseEnter={(e) => (e.currentTarget.style.color = ORANGE)}
-              onMouseLeave={(e) => (e.currentTarget.style.color = isActive(l.href) ? ORANGE : "rgba(255,255,255,0.8)")}
-            >
-              {l.label}
-            </Link>
-          ))}
+          {NAV_LINKS.map((l) =>
+            l.children ? (
+              <div key={l.href} className="relative group">
+                <Link
+                  to={l.href}
+                  className="px-3.5 py-2 text-sm tracking-wide transition-colors duration-200 inline-flex items-center gap-1"
+                  style={{
+                    fontFamily: "'Inter', sans-serif",
+                    color: isActive(l.href) ? ORANGE : "rgba(255,255,255,0.8)",
+                  }}
+                  onMouseEnter={(e) => (e.currentTarget.style.color = ORANGE)}
+                  onMouseLeave={(e) => (e.currentTarget.style.color = isActive(l.href) ? ORANGE : "rgba(255,255,255,0.8)")}
+                >
+                  {l.label}
+                  <ChevronDown size={13} />
+                </Link>
+                <div
+                  className="absolute left-0 top-full pt-2 opacity-0 invisible translate-y-1 group-hover:opacity-100 group-hover:visible group-hover:translate-y-0 transition-all duration-150 z-50"
+                >
+                  <div
+                    className="min-w-[200px] py-2 shadow-xl"
+                    style={{ background: NAVY_DARK, border: "1px solid rgba(255,255,255,0.1)" }}
+                  >
+                    {l.children.map((c) => (
+                      <Link
+                        key={c.href}
+                        to={c.href}
+                        className="block px-4 py-2.5 text-sm transition-colors"
+                        style={{
+                          fontFamily: "'Inter', sans-serif",
+                          color: isActive(c.href) ? ORANGE : "rgba(255,255,255,0.8)",
+                        }}
+                        onMouseEnter={(e) => (e.currentTarget.style.color = ORANGE)}
+                        onMouseLeave={(e) => (e.currentTarget.style.color = isActive(c.href) ? ORANGE : "rgba(255,255,255,0.8)")}
+                      >
+                        {c.label}
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            ) : (
+              <Link
+                key={l.href}
+                to={l.href}
+                className="px-3.5 py-2 text-sm tracking-wide transition-colors duration-200"
+                style={{
+                  fontFamily: "'Inter', sans-serif",
+                  color: isActive(l.href) ? ORANGE : "rgba(255,255,255,0.8)",
+                }}
+                onMouseEnter={(e) => (e.currentTarget.style.color = ORANGE)}
+                onMouseLeave={(e) => (e.currentTarget.style.color = isActive(l.href) ? ORANGE : "rgba(255,255,255,0.8)")}
+              >
+                {l.label}
+              </Link>
+            )
+          )}
         </nav>
 
         <div className="hidden lg:flex items-center gap-3">
@@ -158,16 +202,30 @@ function Navbar() {
       {menuOpen && (
         <div style={{ background: NAVY_DARK }} className="lg:hidden border-t border-white/10">
           {NAV_LINKS.map((l) => (
-            <Link
-              key={l.href}
-              to={l.href}
-              className="block w-full text-left px-6 py-3.5 text-sm tracking-wide border-b border-white/5 transition-colors duration-200"
-              style={{ fontFamily: "'Inter', sans-serif", color: isActive(l.href) ? ORANGE : "rgba(255,255,255,0.8)" }}
-              onMouseEnter={(e) => (e.currentTarget.style.color = ORANGE)}
-              onMouseLeave={(e) => (e.currentTarget.style.color = isActive(l.href) ? ORANGE : "rgba(255,255,255,0.8)")}
-            >
-              {l.label}
-            </Link>
+            <div key={l.href}>
+              <Link
+                to={l.href}
+                className="block w-full text-left px-6 py-3.5 text-sm tracking-wide border-b border-white/5 transition-colors duration-200"
+                style={{ fontFamily: "'Inter', sans-serif", color: isActive(l.href) ? ORANGE : "rgba(255,255,255,0.8)" }}
+                onMouseEnter={(e) => (e.currentTarget.style.color = ORANGE)}
+                onMouseLeave={(e) => (e.currentTarget.style.color = isActive(l.href) ? ORANGE : "rgba(255,255,255,0.8)")}
+              >
+                {l.label}
+              </Link>
+              {l.children?.map((c) => (
+                <Link
+                  key={c.href}
+                  to={c.href}
+                  className="block w-full text-left pl-10 pr-6 py-3 text-sm tracking-wide border-b border-white/5 transition-colors duration-200 inline-flex items-center gap-1.5"
+                  style={{ fontFamily: "'Inter', sans-serif", color: isActive(c.href) ? ORANGE : "rgba(255,255,255,0.65)" }}
+                  onMouseEnter={(e) => (e.currentTarget.style.color = ORANGE)}
+                  onMouseLeave={(e) => (e.currentTarget.style.color = isActive(c.href) ? ORANGE : "rgba(255,255,255,0.65)")}
+                >
+                  <span style={{ color: ORANGE }}>&rsaquo;</span>
+                  {c.label}
+                </Link>
+              ))}
+            </div>
           ))}
           {MOBILE_EXTRA_LINKS.map((l) => (
             <Link
@@ -232,18 +290,21 @@ function Footer() {
                 { label: "Services",          href: "/services" },
                 { label: "Portfolio",         href: "/portfolio" },
                 { label: "Training Academy",  href: "/training" },
-                { label: "Car Dropshipping",  href: "/car-dropshipping" },
                 { label: "Blog",              href: "/blog" },
                 { label: "Testimonials",      href: "/testimonials" },
+                { label: "Car Dropshipping",  href: "/car-dropshipping", sub: true },
                 { label: "FAQ",               href: "/faq" },
                 { label: "Careers",           href: "/careers" },
                 { label: "Contact",           href: "/contact" },
               ].map((l) => (
-                <li key={l.href}>
-                  <Link to={l.href} className="text-sm transition-colors"
-                    style={{ fontFamily: "'Inter', sans-serif" }}
+                <li key={l.href} className={l.sub ? "pl-4" : undefined}>
+                  <Link to={l.href} className="text-sm transition-colors inline-flex items-center gap-1.5"
+                    style={{ fontFamily: "'Inter', sans-serif", opacity: l.sub ? 0.75 : 1 }}
                     onMouseEnter={(e) => (e.currentTarget.style.color = ORANGE)}
-                    onMouseLeave={(e) => (e.currentTarget.style.color = "")}>{l.label}</Link>
+                    onMouseLeave={(e) => (e.currentTarget.style.color = "")}>
+                    {l.sub && <span style={{ color: ORANGE }}>&rsaquo;</span>}
+                    {l.label}
+                  </Link>
                 </li>
               ))}
             </ul>
