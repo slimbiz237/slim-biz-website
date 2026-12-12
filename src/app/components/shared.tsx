@@ -10,7 +10,7 @@ import techCorpImg from "@/imports/slimbiz.webp";
 import linkedInBlogImg from "@/imports/WhatsApp_Image_2026-09-24_at_16.22.57-1.jpeg";
 import {
   Megaphone, Target, Globe, MousePointer2, PenTool, BarChart3,
-  Search, Mail, Monitor,
+  Search, Mail, Monitor, Car, Plane,
 } from "lucide-react";
 export { ceoImg, digitalMediaDirectorImg, developerImg };
 
@@ -106,6 +106,22 @@ export const SERVICES = [
     color: NAVY,
     desc: "End-to-end event management for corporate conferences, professional seminars, product launches, trade shows, and brand activations — from concept to execution.",
     details: ["Event concept & strategy", "Conference & seminar organisation", "Venue sourcing & logistics", "Speaker & panel coordination", "Brand activation & experiential marketing", "Live coverage & post-event content", "Trade shows & exhibition stands"],
+  },
+  {
+    icon: Car,
+    title: "Car Dropshipping",
+    color: ORANGE,
+    href: "/car-dropshipping",
+    desc: "We source vehicles through trusted partners in the USA, Dubai, Germany, Japan and China. Cars arrive already cleared in Yaoundé — ready to view, inspect and buy locally.",
+    details: ["Sourcing via partner dealers abroad", "Shipping & customs clearance handled by partners", "Vehicle ready to inspect in Yaoundé", "Local point of contact for the sale", "Assistance buying directly in China or Dubai"],
+  },
+  {
+    icon: Plane,
+    title: "Immigration Assistance",
+    color: NAVY,
+    href: "/immigration",
+    desc: "Information, document preparation, and step-by-step guidance for clients in Cameroon pursuing work or study opportunities in Romania, Europe and Canada.",
+    details: ["Work visa assistance", "Study abroad assistance", "Job placement guidance with partner employers", "Free eligibility consultation", "Transparent fees, no guaranteed outcomes"],
   },
 ];
 

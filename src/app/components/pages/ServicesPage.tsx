@@ -38,7 +38,7 @@ export default function ServicesPage() {
             <SectionTag label="What We Offer" />
             <h2 className="text-3xl lg:text-4xl text-foreground mb-4" style={{ fontFamily: "'Playfair Display', serif" }}>Our Service Portfolio</h2>
             <p className="text-muted-foreground max-w-xl mx-auto" style={{ fontFamily: "'Inter', sans-serif" }}>
-              Eleven core service areas. All connected by a single strategic vision and managed by senior specialists who live and breathe your industry.
+              Thirteen core service areas. All connected by a single strategic vision and managed by senior specialists who live and breathe your industry.
             </p>
           </div>
 
@@ -69,13 +69,13 @@ export default function ServicesPage() {
                   </ul>
                   <div className="mt-6 pt-5 border-t border-border">
                     <Link
-                      to={`/contact?service=${encodeURIComponent(svc.title)}`}
+                      to={svc.href ?? `/contact?service=${encodeURIComponent(svc.title)}`}
                       className="inline-flex items-center gap-2 px-5 py-2.5 text-white text-xs font-medium tracking-wide transition-colors"
                       style={{ background: ORANGE, fontFamily: "'Inter', sans-serif" }}
                       onMouseEnter={(e) => (e.currentTarget.style.background = ORANGE_HVR)}
                       onMouseLeave={(e) => (e.currentTarget.style.background = ORANGE)}
                     >
-                      Contact Us About This Service <ArrowRight size={13} />
+                      {svc.href ? "Learn More" : "Contact Us About This Service"} <ArrowRight size={13} />
                     </Link>
                   </div>
                 </div>
