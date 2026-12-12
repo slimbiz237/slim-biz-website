@@ -20,6 +20,8 @@ const basePages = [
   ["/careers", "monthly", "0.6"],
   ["/consultation", "monthly", "0.8"],
   ["/training", "monthly", "0.7"],
+  ["/car-dropshipping", "monthly", "0.7"],
+  ["/immigration", "monthly", "0.7"],
 ]
 
 function escapeHtml(value = "") {

@@ -19,7 +19,10 @@ const NAV_LINKS: { label: string; href: string; children?: { label: string; href
   { label: "Blog",         href: "/blog" },
   {
     label: "Testimonials", href: "/testimonials",
-    children: [{ label: "Car Dropshipping", href: "/car-dropshipping" }],
+    children: [
+      { label: "Car Dropshipping", href: "/car-dropshipping" },
+      { label: "Immigration",      href: "/immigration" },
+    ],
   },
   { label: "Contact",      href: "/contact" },
 ];
@@ -293,6 +296,7 @@ function Footer() {
                 { label: "Blog",              href: "/blog" },
                 { label: "Testimonials",      href: "/testimonials" },
                 { label: "Car Dropshipping",  href: "/car-dropshipping", sub: true },
+                { label: "Immigration",       href: "/immigration",      sub: true },
                 { label: "FAQ",               href: "/faq" },
                 { label: "Careers",           href: "/careers" },
                 { label: "Contact",           href: "/contact" },
