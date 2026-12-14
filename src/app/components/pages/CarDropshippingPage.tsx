@@ -4,6 +4,8 @@ import {
   ArrowRight, CheckCircle, MapPin, Clock,
 } from "lucide-react";
 import { NAVY, ORANGE, NAVY_DARK, ORANGE_HVR, SectionTag, PageHero } from "../shared";
+import CarListingCard from "../cars/CarListingCard";
+import { EXAMPLE_LISTINGS } from "../cars/exampleListings";
 
 const PHONE_DISPLAY = "+237 657 202 002";
 const PHONE_TEL = "tel:+237657202002";
@@ -168,6 +170,34 @@ export default function CarDropshippingPage() {
                   {m.note}
                 </p>
               </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Available vehicles */}
+      <section className="py-24 lg:py-32 bg-background">
+        <div className="max-w-7xl mx-auto px-5 lg:px-10">
+          <div className="text-center mb-10">
+            <SectionTag label="Available Vehicles" />
+            <h2 className="text-3xl lg:text-4xl text-foreground mb-4" style={{ fontFamily: "'Playfair Display', serif" }}>
+              Vehicles Ready to View in Yaoundé
+            </h2>
+            <p className="text-muted-foreground max-w-xl mx-auto" style={{ fontFamily: "'Inter', sans-serif" }}>
+              Each listing shows the year, sourcing market and key specs. Drag or use the arrows on a photo to look around the vehicle, then reach out directly about any car you're interested in.
+            </p>
+          </div>
+
+          <div
+            className="mb-10 p-4 text-sm text-center max-w-2xl mx-auto"
+            style={{ fontFamily: "'Inter', sans-serif", background: `${ORANGE}10`, border: `1px solid ${ORANGE}40`, color: NAVY }}
+          >
+            The listings below are example placeholders showing the format our real inventory will use — not actual current vehicles. Contact us at {PHONE_DISPLAY} for what's genuinely available in Yaoundé right now.
+          </div>
+
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {EXAMPLE_LISTINGS.map((car) => (
+              <CarListingCard key={car.id} car={car} />
             ))}
           </div>
         </div>
