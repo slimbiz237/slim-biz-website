@@ -23,6 +23,12 @@ const ROUTES = {
   "/immigration": "ImmigrationPage.tsx",
 }
 
+// Optional per-route preview image for social/WhatsApp link previews.
+const OG_IMAGES = {
+  "/blog": SITE + "/blog-images/blog-listing-preview.jpg",
+  "/training": SITE + "/blog-images/training-page-preview.jpg",
+}
+
 const esc = (value = "") =>
   String(value)
     .replaceAll("&", "&amp;")
@@ -66,6 +72,15 @@ function buildPage(template, route, title, description) {
   html = upsert(html, /<meta\s+property="og:url"[^>]*>/i, '<meta property="og:url" content="' + url + '" />')
   html = upsert(html, /<meta\s+name="twitter:title"[^>]*>/i, '<meta name="twitter:title" content="' + t + '" />')
   html = upsert(html, /<meta\s+name="twitter:description"[^>]*>/i, '<meta name="twitter:description" content="' + d + '" />')
+
+  const image = OG_IMAGES[route]
+  if (image) {
+    const img = esc(image)
+    html = upsert(html, /<meta\s+property="og:image"[^>]*>/i, '<meta property="og:image" content="' + img + '" />')
+    html = upsert(html, /<meta\s+name="twitter:image"[^>]*>/i, '<meta name="twitter:image" content="' + img + '" />')
+    html = upsert(html, /<meta\s+name="twitter:card"[^>]*>/i, '<meta name="twitter:card" content="summary_large_image" />')
+  }
+
   return html.replace("</head>", () => '  <link rel="canonical" href="' + url + '" />\n</head>')
 }
 
