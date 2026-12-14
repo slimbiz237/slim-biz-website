@@ -192,7 +192,7 @@ export default function CarDropshippingPage() {
             className="mb-10 p-4 text-sm text-center max-w-2xl mx-auto"
             style={{ fontFamily: "'Inter', sans-serif", background: `${ORANGE}10`, border: `1px solid ${ORANGE}40`, color: NAVY }}
           >
-            The listings below are example placeholders showing the format our real inventory will use — not actual current vehicles. Contact us at {PHONE_DISPLAY} for what's genuinely available in Yaoundé right now.
+            Photos below show the vehicle model/trim sourced through our China partner. Contact us at {PHONE_DISPLAY} to confirm current pricing and exact unit availability in Yaoundé.
           </div>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">

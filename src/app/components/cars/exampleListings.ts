@@ -1,54 +1,62 @@
 import type { CarListing } from "./CarListingCard";
 
 /**
- * EXAMPLE / TEMPLATE LISTINGS ONLY.
+ * Current vehicle listings for the car dropshipping page.
  *
- * These are placeholder entries showing the listing card's format (year,
- * origin market, specs, 360°-style photo viewer, contact button) — they are
- * not real current inventory, and the photos are generic placeholders, not
- * actual vehicles. Replace this array with real listings (real photos, real
- * year/mileage/price) as soon as that information is available.
+ * Prices aren't set here since SLIM BIZ hasn't provided fixed FCFA pricing
+ * for these units — cards show "Contact for price" until that's supplied.
+ * Replace or extend this array as inventory changes.
  */
 export const EXAMPLE_LISTINGS: CarListing[] = [
   {
-    id: "example-1",
-    make: "Example Make",
-    model: "Mid-size SUV",
-    year: "e.g. 2024",
-    origin: "Dubai, UAE",
-    mileage: "e.g. 35,000 km",
+    id: "byd-sealion05-ev",
+    make: "BYD",
+    model: "Sealion 05 EV",
+    year: 2026,
+    origin: "China",
+    mileage: "New",
     transmission: "Automatic",
-    fuelType: "Petrol",
+    fuelType: "Electric",
+    status: "Available",
+    images: ["/car-dropshipping-images/inventory/byd-sealion05-ev-white-1.jpg"],
+  },
+  {
+    id: "byd-qin-pro",
+    make: "BYD",
+    model: "Qin Pro",
+    year: 2026,
+    origin: "China",
+    mileage: "New",
+    transmission: "Automatic",
+    fuelType: "Plug-in Hybrid",
+    status: "Available",
+    images: ["/car-dropshipping-images/inventory/byd-qin-pro-grey-1.jpg"],
+  },
+  {
+    id: "byd-sealion06-ev-white",
+    make: "BYD",
+    model: "Sealion 06 EV",
+    year: 2026,
+    origin: "China",
+    mileage: "New",
+    transmission: "Automatic",
+    fuelType: "Electric",
     status: "Available",
     images: [
-      "/car-dropshipping-images/placeholders/example-suv-1.svg",
-      "/car-dropshipping-images/placeholders/example-suv-2.svg",
-      "/car-dropshipping-images/placeholders/example-suv-3.svg",
-      "/car-dropshipping-images/placeholders/example-suv-4.svg",
+      "/car-dropshipping-images/inventory/byd-sealion06-ev-white-1.jpg",
+      "/car-dropshipping-images/inventory/byd-sealion06-ev-white-2.jpg",
     ],
   },
   {
-    id: "example-2",
-    make: "Example Make",
-    model: "Sedan",
-    year: "e.g. 2023",
-    origin: "Japan",
-    mileage: "e.g. 28,000 km",
+    id: "byd-sealion06-ev-silver",
+    make: "BYD",
+    model: "Sealion 06 EV",
+    year: 2026,
+    origin: "China",
+    mileage: "New",
     transmission: "Automatic",
-    fuelType: "Petrol",
+    fuelType: "Electric",
     status: "Available",
-    images: ["/car-dropshipping-images/placeholders/example-sedan-1.svg"],
-  },
-  {
-    id: "example-3",
-    make: "Example Make",
-    model: "Pickup",
-    year: "e.g. 2022",
-    origin: "USA",
-    mileage: "e.g. 51,000 km",
-    transmission: "Automatic",
-    fuelType: "Diesel",
-    status: "Reserved",
-    images: ["/car-dropshipping-images/placeholders/example-pickup-1.svg"],
+    images: ["/car-dropshipping-images/inventory/byd-sealion06-ev-silver-1.jpg"],
   },
 ];
