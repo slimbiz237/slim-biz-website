@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="520" viewBox="0 0 800 520">
+<rect width="800" height="520" fill="#1A2B8A"/>
+<text x="400" y="240" font-family="Arial, sans-serif" font-size="28" fill="#ffffff" text-anchor="middle" opacity="0.85">Photo placeholder</text>
+<text x="400" y="280" font-family="Arial, sans-serif" font-size="18" fill="#ffffff" text-anchor="middle" opacity="0.65">Side view</text>
+<path d="M230 340 h340 l-30 -60 h-60 l-20 -30 h-120 l-20 30 h-60 z" fill="#ffffff" opacity="0.25"/>
+<circle cx="290" cy="345" r="22" fill="#ffffff" opacity="0.35"/>
+<circle cx="510" cy="345" r="22" fill="#ffffff" opacity="0.35"/>
+</svg>
