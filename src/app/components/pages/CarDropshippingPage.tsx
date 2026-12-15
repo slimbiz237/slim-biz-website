@@ -15,7 +15,7 @@ const PROCESS = [
   {
     num: "01",
     title: "We Source Through Trusted Partners",
-    desc: "Our partner dealers in the USA, Dubai, Germany, Japan and China select and purchase vehicles for the Cameroonian market.",
+    desc: "Our partner dealers in the USA, Dubai, Europe, Japan and China select and purchase vehicles for the Cameroonian market.",
   },
   {
     num: "02",
@@ -47,7 +47,7 @@ const MARKETS = [
   },
   {
     icon: Globe2,
-    country: "Germany",
+    country: "Europe",
     note: "European engineering with a strong reputation for build quality.",
   },
   {
@@ -82,14 +82,14 @@ const BENEFITS = [
 
 export default function CarDropshippingPage() {
   useEffect(() => {
-    document.title = "Car Dropshipping — Import Cars from USA, Dubai, Germany, Japan & China | SLIM BIZ";
+    document.title = "Car Dropshipping — Import Cars from USA, Dubai, Europe, Japan & China | SLIM BIZ";
     let meta = document.querySelector('meta[name="description"]') as HTMLMetaElement | null;
     if (!meta) {
       meta = document.createElement("meta");
       meta.name = "description";
       document.head.appendChild(meta);
     }
-    meta.content = "SLIM BIZ sources cars through trusted partners in the USA, Dubai, Germany, Japan and China. Vehicles arrive already cleared in Yaoundé, Cameroon — ready to view and buy locally.";
+    meta.content = "SLIM BIZ sources cars through trusted partners in the USA, Dubai, Europe, Japan and China. Vehicles arrive already cleared in Yaoundé, Cameroon — ready to view and buy locally.";
   }, []);
 
   return (
@@ -97,7 +97,7 @@ export default function CarDropshippingPage() {
       <PageHero
         tag="Car Dropshipping"
         title="Your Next Car, Sourced Globally. Ready in Yaoundé."
-        subtitle="We work with trusted partners across the USA, Dubai, Germany, Japan and China to bring vehicles to Cameroon. By the time you see a car, it's already cleared and sitting in Yaoundé — no shipping wait, no customs guesswork."
+        subtitle="We work with trusted partners across the USA, Dubai, Europe, Japan and China to bring vehicles to Cameroon. By the time you see a car, it's already cleared and sitting in Yaoundé — no shipping wait, no customs guesswork."
       />
 
       {/* How it works */}
