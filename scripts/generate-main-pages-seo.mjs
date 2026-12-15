@@ -27,6 +27,7 @@ const ROUTES = {
 const OG_IMAGES = {
   "/blog": SITE + "/blog-images/blog-listing-preview.jpg",
   "/training": SITE + "/blog-images/training-page-preview.jpg",
+  "/car-dropshipping": SITE + "/car-dropshipping-images/inventory/byd-sealion06-ev-white-1.jpg",
 }
 
 const esc = (value = "") =>
