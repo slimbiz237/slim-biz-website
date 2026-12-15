@@ -112,7 +112,7 @@ export const SERVICES = [
     title: "Car Dropshipping",
     color: ORANGE,
     href: "/car-dropshipping",
-    desc: "We source vehicles through trusted partners in the USA, Dubai, Germany, Japan and China. Cars arrive already cleared in Yaoundé — ready to view, inspect and buy locally.",
+    desc: "We source vehicles through trusted partners in the USA, Dubai, Europe, Japan and China. Cars arrive already cleared in Yaoundé — ready to view, inspect and buy locally.",
     details: ["Sourcing via partner dealers abroad", "Shipping & customs clearance handled by partners", "Vehicle ready to inspect in Yaoundé", "Local point of contact for the sale", "Assistance buying directly in China or Dubai"],
   },
   {
