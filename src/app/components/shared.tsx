@@ -265,12 +265,6 @@ export const PORTFOLIO = [
   },
 ];
 
-// Same entries as PORTFOLIO, newest partnership/campaign first. Use this
-// wherever portfolio items are displayed so recent work always leads.
-export const PORTFOLIO_BY_RECENCY = [...PORTFOLIO].sort(
-  (a, b) => new Date(b.date).getTime() - new Date(a.date).getTime()
-);
-
 // ─── Testimonials ──────────────────────────────────────────────────────────────
 export const TESTIMONIALS = [
   {
