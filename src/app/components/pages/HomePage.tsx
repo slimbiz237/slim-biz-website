@@ -9,7 +9,7 @@ import {
 } from "lucide-react";
 import {
   NAVY, ORANGE, NAVY_DARK, NAVY_MID, ORANGE_HVR,
-  STATS, SERVICES, PORTFOLIO, TESTIMONIALS, BLOG_POSTS, FAQS,
+  STATS, SERVICES, PORTFOLIO_BY_RECENCY, TESTIMONIALS, BLOG_POSTS, FAQS,
   SectionTag, SectionTagLeft,
 } from "../shared";
 
@@ -210,7 +210,7 @@ function PortfolioPreview() {
         </div>
 
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {PORTFOLIO.slice(0, 6).map((item) => (
+          {PORTFOLIO_BY_RECENCY.slice(0, 6).map((item) => (
             <div key={item.title} className="group overflow-hidden bg-card border border-border transition-all duration-300"
               onMouseEnter={(e) => (e.currentTarget.style.borderColor = `${NAVY}40`)}
               onMouseLeave={(e) => (e.currentTarget.style.borderColor = "")}>
