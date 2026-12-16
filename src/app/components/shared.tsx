@@ -240,6 +240,21 @@ export const PORTFOLIO = [
       { label: "Scope", value: "Social & Content" },
     ],
   },
+  {
+    img: "/portfolio-images/gautier-zomissi-ngapdoh.jpg",
+    title: "Barrister Gautier Zomissi Ngapdoh — Professional Visibility",
+    category: "Legal & Intellectual Property · Social + Digital Content",
+    result: "New Partnership",
+    tags: ["Social", "Digital"],
+    client: "Barrister Gautier Zomissi Ngapdoh",
+    year: "2026",
+    desc: "SLIM BIZ now manages the digital presence and professional visibility of Barrister Gautier Zomissi Ngapdoh, a Cameroonian lawyer specializing in intellectual property law, including his activities before OAPI (the African Intellectual Property Organization).",
+    metrics: [
+      { label: "Partnership began", value: "Dec 2026" },
+      { label: "Practice area", value: "Intellectual Property Law" },
+      { label: "Scope", value: "Social & Content" },
+    ],
+  },
 ];
 
 // ─── Testimonials ──────────────────────────────────────────────────────────────
