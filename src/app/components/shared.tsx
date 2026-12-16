@@ -263,6 +263,22 @@ export const PORTFOLIO = [
       { label: "Scope", value: "Social & Content" },
     ],
   },
+  {
+    img: "/portfolio-images/carilux-cosmetics-logo.jpg",
+    title: "Carilux Cosmetics — Ongoing Digital Marketing",
+    category: "Beauty & Cosmetics · Social + Digital Content",
+    result: "Client Since 2020",
+    tags: ["Social", "Digital"],
+    client: "Carilux Beauty Cosmetics",
+    year: "2020",
+    date: "2020-01-01",
+    desc: "SLIM BIZ has handled digital marketing for Carilux Beauty Cosmetics since 2020 — one of our longest-running client relationships, spanning social media management and digital content for the beauty brand.",
+    metrics: [
+      { label: "Client since", value: "2020" },
+      { label: "Industry", value: "Beauty & Cosmetics" },
+      { label: "Scope", value: "Social & Content" },
+    ],
+  },
 ];
 
 // ─── Testimonials ──────────────────────────────────────────────────────────────
