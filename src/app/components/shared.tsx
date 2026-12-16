@@ -225,6 +225,21 @@ export const PORTFOLIO = [
       { label: "Brand recall score", value: "71%" },
     ],
   },
+  {
+    img: "/portfolio-images/aigle-royal-menoua-logo.jpg",
+    title: "Aigle Royal de la Menoua — Digital Marketing Partnership",
+    category: "Sports · Social + Digital Content",
+    result: "New Partnership",
+    tags: ["Social", "Digital"],
+    client: "Aigle Royal de la Menoua (ASARM)",
+    year: "2026",
+    desc: "SLIM BIZ is now the digital marketing partner for Aigle Royal de la Menoua (ASARM), a Cameroonian football club founded in 1932 and nicknamed \"El Pacha.\" We manage the club's social media presence and digital content as it grows its fanbase online.",
+    metrics: [
+      { label: "Partnership began", value: "Dec 2026" },
+      { label: "Club founded", value: "1932" },
+      { label: "Scope", value: "Social & Content" },
+    ],
+  },
 ];
 
 // ─── Testimonials ──────────────────────────────────────────────────────────────
