@@ -143,6 +143,7 @@ export const PORTFOLIO = [
     tags: ["Branding", "TV", "Digital"],
     client: "National Bank of Cameroun",
     year: "2025",
+    date: "2025-06-01",
     desc: "A fully integrated brand campaign spanning TV, outdoor, and digital channels to reposition the bank for a younger, mobile-first generation.",
     metrics: [
       { label: "Brand awareness lift", value: "+47%" },
@@ -158,6 +159,7 @@ export const PORTFOLIO = [
     tags: ["Launch", "Social", "Influencer"],
     client: "NovaSkin Cosmetics",
     year: "2025",
+    date: "2025-03-01",
     desc: "End-to-end brand and launch campaign for a premium African skincare brand entering the regional market via social, influencer partnerships, and retail activations.",
     metrics: [
       { label: "First-month sales", value: "1.7B FCFA" },
@@ -173,6 +175,7 @@ export const PORTFOLIO = [
     tags: ["TV", "Radio", "Automotive"],
     client: "AutoNation Group",
     year: "2024",
+    date: "2024-09-01",
     desc: "A 6-spot TV commercial series combined with radio and digital pre-roll to drive showroom foot traffic for the region's largest automotive dealer.",
     metrics: [
       { label: "Showroom traffic lift", value: "+42%" },
@@ -188,6 +191,7 @@ export const PORTFOLIO = [
     tags: ["OOH", "Social", "Fitness"],
     client: "UrbanFit Gyms",
     year: "2024",
+    date: "2024-05-01",
     desc: "A bold outdoor campaign across 85 locations in Yaoundé and Douala, paired with geo-targeted social ads for a new gym chain launch.",
     metrics: [
       { label: "New memberships", value: "10,000" },
@@ -203,6 +207,7 @@ export const PORTFOLIO = [
     tags: ["B2B", "LinkedIn", "Events"],
     client: "TechCorp Africa",
     year: "2025",
+    date: "2025-10-01",
     desc: "A cohesive B2B campaign combining LinkedIn thought leadership, industry trade press, and conference sponsorships to generate enterprise pipeline.",
     metrics: [
       { label: "Pipeline generated", value: "6.4B FCFA" },
@@ -218,6 +223,7 @@ export const PORTFOLIO = [
     tags: ["Branding", "FMCG", "Packaging"],
     client: "Artisan Foods Ltd",
     year: "2024",
+    date: "2024-02-01",
     desc: "Complete rebrand, packaging redesign, and national launch campaign for a beloved local food brand entering modern retail channels.",
     metrics: [
       { label: "Retail listings gained", value: "450" },
@@ -233,6 +239,7 @@ export const PORTFOLIO = [
     tags: ["Social", "Digital"],
     client: "Aigle Royal de la Menoua (ASARM)",
     year: "2026",
+    date: "2026-12-15",
     desc: "SLIM BIZ is now the digital marketing partner for Aigle Royal de la Menoua (ASARM), a Cameroonian football club founded in 1932 and nicknamed \"El Pacha.\" We manage the club's social media presence and digital content as it grows its fanbase online.",
     metrics: [
       { label: "Partnership began", value: "Dec 2026" },
@@ -248,6 +255,7 @@ export const PORTFOLIO = [
     tags: ["Social", "Digital"],
     client: "Barrister Gautier Zomissi Ngapdoh",
     year: "2026",
+    date: "2026-12-16",
     desc: "SLIM BIZ now manages the digital presence and professional visibility of Barrister Gautier Zomissi Ngapdoh, a Cameroonian lawyer specializing in intellectual property law, including his activities before OAPI (the African Intellectual Property Organization).",
     metrics: [
       { label: "Partnership began", value: "Dec 2026" },
@@ -256,6 +264,12 @@ export const PORTFOLIO = [
     ],
   },
 ];
+
+// Same entries as PORTFOLIO, newest partnership/campaign first. Use this
+// wherever portfolio items are displayed so recent work always leads.
+export const PORTFOLIO_BY_RECENCY = [...PORTFOLIO].sort(
+  (a, b) => new Date(b.date).getTime() - new Date(a.date).getTime()
+);
 
 // ─── Testimonials ──────────────────────────────────────────────────────────────
 export const TESTIMONIALS = [

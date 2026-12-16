@@ -1,8 +1,9 @@
 import { useState, useEffect } from "react";
 import { Link } from "react-router";
 import { ArrowRight, TrendingUp } from "lucide-react";
-import { NAVY, ORANGE, NAVY_DARK, ORANGE_HVR, PORTFOLIO, SectionTag, PageHero } from "../shared";
+import { NAVY, ORANGE, NAVY_DARK, ORANGE_HVR, PORTFOLIO_BY_RECENCY, SectionTag, PageHero } from "../shared";
 const ALL_TAGS = ["All", "Social", "Digital"];
+
 export default function PortfolioPage() {
   const [activeTag, setActiveTag] = useState("All");
   const [activeCase, setActiveCase] = useState<number | null>(null);
@@ -19,8 +20,8 @@ export default function PortfolioPage() {
   }, []);
 
   const filtered = activeTag === "All"
-    ? PORTFOLIO
-    : PORTFOLIO.filter((p) => p.tags.includes(activeTag));
+    ? PORTFOLIO_BY_RECENCY
+    : PORTFOLIO_BY_RECENCY.filter((p) => p.tags.includes(activeTag));
 
   return (
     <>
