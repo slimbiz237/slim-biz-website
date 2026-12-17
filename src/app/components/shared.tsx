@@ -279,6 +279,37 @@ export const PORTFOLIO = [
       { label: "Scope", value: "Social & Content" },
     ],
   },
+  {
+    img: "/portfolio-images/berline-cosmetics-logo.jpg",
+    title: "Berline Cosmetics — Digital Marketing Partnership",
+    category: "Beauty & Cosmetics · Social + Digital Content",
+    result: "Client Partnership",
+    tags: ["Social", "Digital"],
+    client: "Berline Cosmetics (Canada)",
+    year: "2026",
+    date: "2026-12-16",
+    desc: "SLIM BIZ provides digital marketing for Berline Cosmetics, a Canada-based beauty and cosmetics brand, including social media management and content for its product line.",
+    metrics: [
+      { label: "Location", value: "Canada" },
+      { label: "Industry", value: "Beauty & Cosmetics" },
+      { label: "Scope", value: "Social & Content" },
+    ],
+  },
+  {
+    img: "/portfolio-images/miss-shasha-skincare-logo.jpg",
+    title: "Miss Shasha Organic Skincare — Digital Marketing Partnership",
+    category: "Beauty & Skincare · Social + Digital Content",
+    result: "Client Partnership",
+    tags: ["Social", "Digital"],
+    client: "Miss Shasha Organic Skincare",
+    year: "2026",
+    date: "2026-12-17",
+    desc: "SLIM BIZ provides digital marketing for Miss Shasha Organic Skincare, including social media management and content for the organic skincare brand.",
+    metrics: [
+      { label: "Industry", value: "Organic Skincare" },
+      { label: "Scope", value: "Social & Content" },
+    ],
+  },
 ];
 
 // ─── Testimonials ──────────────────────────────────────────────────────────────
