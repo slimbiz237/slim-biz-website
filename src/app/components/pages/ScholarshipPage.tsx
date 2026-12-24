@@ -130,7 +130,7 @@ export default function ScholarshipPage() {
       document.head.appendChild(meta);
     }
     meta.content =
-      "Bourse des Jeunes Leaders du Numérique 2027 — Formez-vous en Marketing Digital, Design Graphique, Community Management ou Production Vidéo chez SLIM BIZ pour seulement 50 000 FCFA. Code bourse : SLB-DFL27-2027.";
+      "Bourse des Jeunes Leaders du Digital 2027 — Formez-vous en Marketing Digital, Design Graphique, Community Management ou Production Vidéo chez SLIM BIZ pour seulement 50 000 FCFA. Code bourse : SLB-DFL27-2027.";
     window.scrollTo(0, 0);
   }, [active]);
 
@@ -141,7 +141,7 @@ export default function ScholarshipPage() {
       <PageHero
         tag="SLIM BIZ Digital Academy · Promotion 2027"
         title="SLIM BIZ DIGITAL FUTURE LEADERS SCHOLARSHIP 2027"
-        subtitle="Bourse des Jeunes Leaders du Numérique 2027 — Formez-vous en Marketing Digital, Design Graphique, Community Management ou Production Vidéo pour seulement 50 000 FCFA."
+        subtitle="Bourse des Jeunes Leaders du Digital 2027 — Formez-vous en Marketing Digital, Design Graphique, Community Management ou Production Vidéo pour seulement 50 000 FCFA."
       />
 
       {/* Scholarship code callout */}
@@ -177,7 +177,7 @@ export default function ScholarshipPage() {
         <div className="max-w-4xl mx-auto px-5 lg:px-10 text-center">
           <SectionTag label="À Propos de la Bourse" />
           <h2 className="text-2xl sm:text-3xl text-foreground mb-5" style={{ fontFamily: "'Playfair Display', serif" }}>
-            Rendre les compétences numériques accessibles à la jeunesse camerounaise
+            Rendre les compétences digitales accessibles à la jeunesse camerounaise
           </h2>
           <p className="text-muted-foreground leading-relaxed" style={{ fontFamily: "'Inter', sans-serif" }}>
             La SLIM BIZ Digital Future Leaders Scholarship 2027 est une initiative de SLIM BIZ Digital Academy visant à réduire le coût d'accès à une formation professionnelle de qualité pour les étudiants, jeunes diplômés et jeunes professionnels camerounais. Grâce à cette bourse, les frais de formation sont ramenés à un tarif unique de 50 000 FCFA, quelle que soit la formation choisie parmi les quatre proposées ci-dessous.
