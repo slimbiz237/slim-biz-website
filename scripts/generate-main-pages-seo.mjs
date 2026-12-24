@@ -21,6 +21,7 @@ const ROUTES = {
   "/training": "TrainingPage.tsx",
   "/car-dropshipping": "CarDropshippingPage.tsx",
   "/immigration": "ImmigrationPage.tsx",
+  "/scholarship-2027": "ScholarshipPage.tsx",
 }
 
 // Optional per-route preview image for social/WhatsApp link previews.
@@ -28,6 +29,7 @@ const OG_IMAGES = {
   "/blog": SITE + "/blog-images/blog-listing-preview.jpg",
   "/training": SITE + "/blog-images/training-page-preview.jpg",
   "/car-dropshipping": SITE + "/car-dropshipping-images/inventory/byd-sealion06-ev-white-1.jpg",
+  "/scholarship-2027": SITE + "/blog-images/stage-formation-slimbiz-cameroun.jpg",
 }
 
 const esc = (value = "") =>
