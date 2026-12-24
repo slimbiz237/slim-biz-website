@@ -72,6 +72,7 @@ const CATEGORIES = [
       "Fake account and impersonation reporting assistance",
       "Business page administrator access management",
       "Account recovery support",
+      "Facebook hacked account and page recovery",
       "Two-factor authentication configuration",
     ],
   },
