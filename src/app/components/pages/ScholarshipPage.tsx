@@ -2,11 +2,11 @@ import { useEffect } from "react";
 import { Link } from "react-router";
 import {
   Megaphone, Palette, Users, Video, ArrowRight, MessageCircle,
-  CheckCircle2, ClipboardCheck, CreditCard, GraduationCap, Copy,
+  CheckCircle2, ClipboardCheck, CreditCard, GraduationCap, Copy, ArrowLeft,
 } from "lucide-react";
 import { NAVY, ORANGE, NAVY_DARK, ORANGE_HVR, SectionTag, PageHero } from "../shared";
+import { SCHOLARSHIP_CODE, SCHOLARSHIP_DEADLINE_LABEL, isScholarshipActive } from "../scholarship";
 
-const SCHOLARSHIP_CODE = "SLB-DFL27-2027";
 const REGISTER_BASE = "/training/register";
 const PHONE_WHATSAPP = "https://wa.me/237657202002";
 
@@ -80,8 +80,48 @@ const STEPS = [
   },
 ];
 
-export default function ScholarshipPage() {
+function ClosedNotice() {
   useEffect(() => {
+    document.title = "Scholarship Closed | SLIM BIZ Digital Academy";
+    let meta = document.querySelector('meta[name="description"]') as HTMLMetaElement | null;
+    if (!meta) {
+      meta = document.createElement("meta");
+      meta.name = "description";
+      document.head.appendChild(meta);
+    }
+    meta.content = "The SLIM BIZ Digital Future Leaders Scholarship 2027 has closed. Explore our regular training programmes at SLIM BIZ Digital Academy.";
+    window.scrollTo(0, 0);
+  }, []);
+
+  return (
+    <section className="min-h-[70vh] flex items-center" style={{ background: NAVY_DARK }}>
+      <div className="max-w-2xl mx-auto px-5 lg:px-10 text-center py-32">
+        <SectionTag label="SLIM BIZ Digital Academy" />
+        <h1 className="text-2xl sm:text-3xl text-white mb-5" style={{ fontFamily: "'Playfair Display', serif" }}>
+          La Bourse SLIM BIZ Digital Future Leaders Scholarship 2027 Est Terminée
+        </h1>
+        <p className="text-sm leading-relaxed mb-10" style={{ fontFamily: "'Inter', sans-serif", color: "rgba(255,255,255,0.6)" }}>
+          Cette bourse s'est achevée le {SCHOLARSHIP_DEADLINE_LABEL}. Les candidatures avec le code {SCHOLARSHIP_CODE} ne sont plus acceptées, mais nos formations restent disponibles toute l'année aux tarifs réguliers.
+        </p>
+        <Link
+          to="/training"
+          className="inline-flex items-center justify-center gap-3 px-8 py-4 text-white text-sm font-medium tracking-wide transition-colors"
+          style={{ background: ORANGE, fontFamily: "'Inter', sans-serif" }}
+          onMouseEnter={(e) => (e.currentTarget.style.background = ORANGE_HVR)}
+          onMouseLeave={(e) => (e.currentTarget.style.background = ORANGE)}
+        >
+          <ArrowLeft size={16} /> Voir Nos Formations
+        </Link>
+      </div>
+    </section>
+  );
+}
+
+export default function ScholarshipPage() {
+  const active = isScholarshipActive();
+
+  useEffect(() => {
+    if (!active) return;
     document.title = "SLIM BIZ Digital Future Leaders Scholarship 2027 | SLIM BIZ Digital Academy";
     let meta = document.querySelector('meta[name="description"]') as HTMLMetaElement | null;
     if (!meta) {
@@ -92,7 +132,9 @@ export default function ScholarshipPage() {
     meta.content =
       "Bourse des Jeunes Leaders du Numérique 2027 — Formez-vous en Marketing Digital, Design Graphique, Community Management ou Production Vidéo chez SLIM BIZ pour seulement 50 000 FCFA. Code bourse : SLB-DFL27-2027.";
     window.scrollTo(0, 0);
-  }, []);
+  }, [active]);
+
+  if (!active) return <ClosedNotice />;
 
   return (
     <>
@@ -241,6 +283,7 @@ export default function ScholarshipPage() {
               </h3>
               <ul className="space-y-2 text-sm leading-relaxed" style={{ fontFamily: "'Inter', sans-serif", color: "rgba(255,255,255,0.7)" }}>
                 <li>• La bourse est ouverte aux étudiants, jeunes diplômés et jeunes professionnels camerounais souhaitant se former en Marketing Digital, Design Graphique, Community Management ou Production Vidéo.</li>
+                <li>• <strong style={{ color: ORANGE }}>Les candidatures sont ouvertes jusqu'au {SCHOLARSHIP_DEADLINE_LABEL}.</strong> Passé cette date, les inscriptions se font aux tarifs réguliers du catalogue.</li>
                 <li>• Un seul code bourse est utilisé pour l'édition 2027 : <strong style={{ color: ORANGE }}>{SCHOLARSHIP_CODE}</strong>. Il doit être renseigné sur le formulaire d'inscription pour que votre dossier soit identifié comme candidature à la bourse.</li>
                 <li>• Les frais réduits (50 000 FCFA formation + 10 000 FCFA inscription) s'appliquent à une formation par candidat.</li>
                 <li>• L'inscription est soumise à confirmation par l'équipe SLIM BIZ Digital Academy, comme pour toute inscription à l'académie.</li>
