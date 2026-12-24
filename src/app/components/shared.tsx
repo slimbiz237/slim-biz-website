@@ -9,7 +9,7 @@ import pageHeroBg from "@/imports/image.webp";
 import linkedInBlogImg from "@/imports/WhatsApp_Image_2026-09-24_at_16.22.57-1.jpeg";
 import {
   Megaphone, Target, Globe, MousePointer2, PenTool, BarChart3,
-  Search, Mail, Monitor, Car, Plane,
+  Search, Mail, Monitor, Car, Plane, Shield,
 } from "lucide-react";
 export { ceoImg, digitalMediaDirectorImg, developerImg };
 
@@ -121,6 +121,14 @@ export const SERVICES = [
     href: "/immigration",
     desc: "Information, document preparation, and step-by-step guidance for clients in Cameroon pursuing work or study opportunities in Romania, Europe and Canada.",
     details: ["Work visa assistance", "Study abroad assistance", "Job placement guidance with partner employers", "Free eligibility consultation", "Transparent fees, no guaranteed outcomes"],
+  },
+  {
+    icon: Shield,
+    title: "Cybersecurity Services",
+    color: ORANGE,
+    href: "/cybersecurity",
+    desc: "Protecting your website, network, data, and online accounts — audits, hardening, monitoring, incident response, and staff training for businesses in Cameroon.",
+    details: ["Website & application security audits", "Network, email & social account protection", "Data protection & encryption", "Cybersecurity training for staff", "Incident response & recovery", "Security compliance consulting"],
   },
 ];
 
