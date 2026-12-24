@@ -22,6 +22,7 @@ const ROUTES = {
   "/car-dropshipping": "CarDropshippingPage.tsx",
   "/immigration": "ImmigrationPage.tsx",
   "/scholarship-2027": "ScholarshipPage.tsx",
+  "/cybersecurity": "CybersecurityPage.tsx",
 }
 
 // Optional per-route preview image for social/WhatsApp link previews.
