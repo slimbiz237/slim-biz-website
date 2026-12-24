@@ -17,6 +17,7 @@ const NAV_LINKS: { label: string; href: string; children?: { label: string; href
     children: [
       { label: "Car Dropshipping", href: "/car-dropshipping" },
       { label: "Immigration",      href: "/immigration" },
+      { label: "Cybersecurity",    href: "/cybersecurity" },
     ],
   },
   { label: "Portfolio",    href: "/portfolio" },
