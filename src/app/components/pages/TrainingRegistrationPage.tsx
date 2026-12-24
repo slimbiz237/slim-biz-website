@@ -3,6 +3,7 @@ import type { ReactNode, InputHTMLAttributes, TextareaHTMLAttributes } from "rea
 import { Link, useSearchParams } from "react-router";
 import { ArrowLeft, CheckCircle, Send } from "lucide-react";
 import { NAVY, ORANGE, NAVY_DARK, ORANGE_HVR, SectionTag } from "../shared";
+import { isScholarshipActive } from "../scholarship";
 
 // ─── Form data ────────────────────────────────────────────────────────────────
 type RegForm = {
@@ -483,7 +484,9 @@ function RegistrationForm({ preselect, scholarshipCode }: { preselect?: string; 
 export default function TrainingRegistrationPage() {
   const [params] = useSearchParams();
   const course = params.get("course") || undefined;
-  const scholarship = params.get("scholarship") || undefined;
+  // Ignore a ?scholarship= link once the scholarship window has closed, so an
+  // old/shared link can't still claim the discounted price.
+  const scholarship = isScholarshipActive() ? params.get("scholarship") || undefined : undefined;
 
   useEffect(() => {
     document.title = "Register for a Course | SLIM BIZ Digital Academy";

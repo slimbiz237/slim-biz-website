@@ -7,6 +7,7 @@ import {
   Globe, Cpu, Shield, Code, Camera, ChevronDown, ChevronUp,
 } from "lucide-react";
 import { NAVY, ORANGE, NAVY_DARK, ORANGE_HVR, TEAM, SectionTag, SectionTagLeft } from "../shared";
+import { isScholarshipActive } from "../scholarship";
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 type Track = "Digital Marketing" | "Graphic Design & Motion" | "Video & Photography" | "Web, Tech & AI";
@@ -290,17 +291,19 @@ export default function TrainingPage() {
         </div>
       </section>
 
-      {/* ─── Scholarship banner ────────────────────────────────────────────── */}
-      <Link
-        to="/scholarship-2027"
-        className="block py-3 px-5 text-center group"
-        style={{ background: ORANGE }}
-      >
-        <p className="text-sm text-white" style={{ fontFamily: "'Inter', sans-serif" }}>
-          🎓 <strong>SLIM BIZ DIGITAL FUTURE LEADERS SCHOLARSHIP 2027</strong> — Formez-vous pour seulement 50 000 FCFA.{" "}
-          <span className="underline underline-offset-2 group-hover:no-underline">Découvrir la bourse</span>
-        </p>
-      </Link>
+      {/* ─── Scholarship banner (auto-hidden once the scholarship closes) ─── */}
+      {isScholarshipActive() && (
+        <Link
+          to="/scholarship-2027"
+          className="block py-3 px-5 text-center group"
+          style={{ background: ORANGE }}
+        >
+          <p className="text-sm text-white" style={{ fontFamily: "'Inter', sans-serif" }}>
+            🎓 <strong>SLIM BIZ DIGITAL FUTURE LEADERS SCHOLARSHIP 2027</strong> — Formez-vous pour seulement 50 000 FCFA.{" "}
+            <span className="underline underline-offset-2 group-hover:no-underline">Découvrir la bourse</span>
+          </p>
+        </Link>
+      )}
 
       {/* ─── Track tabs (scroll sideways on mobile) ───────────────────────── */}
       <section className="sticky top-16 lg:top-20 z-40 border-b border-border" style={{ background: "var(--background)" }}>
