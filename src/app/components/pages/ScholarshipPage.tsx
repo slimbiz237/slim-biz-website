@@ -182,6 +182,12 @@ export default function ScholarshipPage() {
           <p className="text-muted-foreground leading-relaxed" style={{ fontFamily: "'Inter', sans-serif" }}>
             La SLIM BIZ Digital Future Leaders Scholarship 2027 est une initiative de SLIM BIZ Digital Academy visant à réduire le coût d'accès à une formation professionnelle de qualité pour les étudiants, jeunes diplômés et jeunes professionnels camerounais. Grâce à cette bourse, les frais de formation sont ramenés à un tarif unique de 50 000 FCFA, quelle que soit la formation choisie parmi les quatre proposées ci-dessous.
           </p>
+          <p className="text-muted-foreground leading-relaxed mt-5" style={{ fontFamily: "'Inter', sans-serif" }}>
+            Cette initiative s'inscrit dans la dynamique nationale de promotion de l'autonomisation de la jeunesse, de l'insertion socio-économique et du développement du capital humain. Elle rejoint les orientations portées par les pouvoirs publics camerounais, notamment à travers le Ministère de la Jeunesse et de l'Éducation Civique (MINJEC), en matière d'encadrement, de participation des jeunes au développement national et de promotion de leur autonomie économique, ainsi que par le Ministère de l'Emploi et de la Formation Professionnelle (MINEFOP), en faveur du renforcement des compétences, de l'employabilité et de l'adéquation entre formation et besoins du marché du travail.
+          </p>
+          <p className="text-muted-foreground leading-relaxed mt-5" style={{ fontFamily: "'Inter', sans-serif" }}>
+            À travers cette bourse, SLIM BIZ Digital Academy entend apporter sa contribution, en tant qu'acteur privé de la formation et du développement des compétences digitales, à la construction d'une jeunesse camerounaise mieux formée, plus compétitive, entreprenante et capable de saisir les opportunités offertes par l'économie digitale. Car investir dans les compétences de la jeunesse, c'est investir dans l'emploi, l'innovation, l'entrepreneuriat et l'avenir du Cameroun.
+          </p>
         </div>
       </section>
 
