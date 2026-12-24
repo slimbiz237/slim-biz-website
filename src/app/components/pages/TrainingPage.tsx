@@ -295,13 +295,13 @@ export default function TrainingPage() {
       {isScholarshipActive() && (
         <Link
           to="/scholarship-2027"
-          className="block py-3 px-5 text-center group transition-colors"
+          className="scholarship-banner block py-3 px-5 text-center group transition-colors"
           style={{ background: "#FF2C2C" }}
           onMouseEnter={(e) => (e.currentTarget.style.background = "#D81F1F")}
           onMouseLeave={(e) => (e.currentTarget.style.background = "#FF2C2C")}
         >
           <p className="text-sm text-white" style={{ fontFamily: "'Inter', sans-serif" }}>
-            🎓 <strong>SLIM BIZ DIGITAL FUTURE LEADERS SCHOLARSHIP 2027</strong> — Formez-vous pour seulement 50 000 FCFA.{" "}
+            <span className="scholarship-banner-icon">🎓</span> <strong>SLIM BIZ DIGITAL FUTURE LEADERS SCHOLARSHIP 2027</strong> — Formez-vous pour seulement 50 000 FCFA.{" "}
             <span className="underline underline-offset-2 group-hover:no-underline">Découvrir la bourse</span>
           </p>
         </Link>
