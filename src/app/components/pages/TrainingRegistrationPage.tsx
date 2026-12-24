@@ -16,6 +16,7 @@ type RegForm = {
   mobilePhone: string;
   cardName: string; cardNumber: string; cardExpiry: string; cardCVV: string;
   paypalEmail: string;
+  scholarshipCode: string;
 };
 
 const EMPTY_FORM: RegForm = {
@@ -25,7 +26,7 @@ const EMPTY_FORM: RegForm = {
   experience: "", objectives: "", emergencyName: "",
   emergencyRelationship: "", emergencyPhone: "", paymentMethod: "",
   mobilePhone: "", cardName: "", cardNumber: "", cardExpiry: "", cardCVV: "",
-  paypalEmail: "",
+  paypalEmail: "", scholarshipCode: "",
 };
 
 const PROGRAMMES = ["Digital Marketing", "Graphic Designing", "Community Management", "Audio-Visual Training"];
@@ -105,10 +106,12 @@ function FormField({ label, children }: { label: string; children: ReactNode }) 
 }
 
 // ─── Registration form ────────────────────────────────────────────────────────
-function RegistrationForm({ preselect }: { preselect?: string }) {
-  const [form, setForm] = useState<RegForm>(
-    preselect ? { ...EMPTY_FORM, programmes: [preselect] } : EMPTY_FORM
-  );
+function RegistrationForm({ preselect, scholarshipCode }: { preselect?: string; scholarshipCode?: string }) {
+  const [form, setForm] = useState<RegForm>({
+    ...EMPTY_FORM,
+    ...(preselect ? { programmes: [preselect] } : {}),
+    ...(scholarshipCode ? { scholarshipCode } : {}),
+  });
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
@@ -142,9 +145,14 @@ function RegistrationForm({ preselect }: { preselect?: string }) {
           occupation: form.occupation,
           paymentMethod: form.paymentMethod,
           objectives: form.objectives,
-          _subject: `New Training Registration — ${form.fullName} — SLIM BIZ Academy`,
+          scholarshipCode: form.scholarshipCode || "—",
+          _subject: form.scholarshipCode
+            ? `🎓 SCHOLARSHIP Registration (${form.scholarshipCode}) — ${form.fullName} — SLIM BIZ Academy`
+            : `New Training Registration — ${form.fullName} — SLIM BIZ Academy`,
           _replyto: form.email,
-          _autoresponse: `Dear ${form.fullName},\n\nThank you for registering with SLIM BIZ Digital Academy!\n\nYour application has been received. Our team will review it and contact you within 1–2 working days to confirm your enrolment and payment details.\n\nProgramme(s) selected: ${form.programmes.join(", ")}\nTraining mode: ${form.trainingMode}\n\nRegistration Fee: 10,000 FCFA — payable upon confirmation.\n\nWe look forward to having you in the academy!\n\nWarm regards,\nThe SLIM BIZ Academy Team\n📍 Rond Point Express, Yaoundé, Cameroun\n📞 +237 657 202 002`,
+          _autoresponse: form.scholarshipCode
+            ? `Dear ${form.fullName},\n\nThank you for applying to the SLIM BIZ DIGITAL FUTURE LEADERS SCHOLARSHIP 2027!\n\nYour application has been received with scholarship code ${form.scholarshipCode}. Our team will review it and contact you within 1–2 working days to confirm your enrolment and payment details.\n\nProgramme(s) selected: ${form.programmes.join(", ")}\nTraining mode: ${form.trainingMode}\n\nAmount due on confirmation: 10,000 FCFA (registration) + 50,000 FCFA (scholarship training fee) = 60,000 FCFA.\n\nWe look forward to having you in the academy!\n\nWarm regards,\nThe SLIM BIZ Academy Team\n📍 Rond Point Express, Yaoundé, Cameroun\n📞 +237 657 202 002`
+            : `Dear ${form.fullName},\n\nThank you for registering with SLIM BIZ Digital Academy!\n\nYour application has been received. Our team will review it and contact you within 1–2 working days to confirm your enrolment and payment details.\n\nProgramme(s) selected: ${form.programmes.join(", ")}\nTraining mode: ${form.trainingMode}\n\nRegistration Fee: 10,000 FCFA — payable upon confirmation.\n\nWe look forward to having you in the academy!\n\nWarm regards,\nThe SLIM BIZ Academy Team\n📍 Rond Point Express, Yaoundé, Cameroun\n📞 +237 657 202 002`,
         }),
       });
       if (!res.ok) throw new Error("Request failed");
@@ -168,7 +176,10 @@ function RegistrationForm({ preselect }: { preselect?: string }) {
           Thank you, <strong>{form.fullName}</strong>. We'll review your application and contact you within 1–2 working days.
         </p>
         <p className="text-xs mb-8" style={{ fontFamily: "'Inter', sans-serif", color: "rgba(255,255,255,0.4)" }}>
-          Registration Fee: 10,000 FCFA payable on confirmation · {form.paymentMethod || "Payment method to be confirmed"}
+          {form.scholarshipCode
+            ? `Scholarship ${form.scholarshipCode}: 10,000 FCFA (registration) + 50,000 FCFA (training) = 60,000 FCFA payable on confirmation`
+            : "Registration Fee: 10,000 FCFA payable on confirmation"}{" "}
+          · {form.paymentMethod || "Payment method to be confirmed"}
         </p>
         <Link
           to="/training"
@@ -194,7 +205,24 @@ function RegistrationForm({ preselect }: { preselect?: string }) {
     <form onSubmit={handleSubmit} className="space-y-0">
       {/* 1 */}
       <FormSection num="1" title="Applicant Information" />
+      {form.scholarshipCode && (
+        <div className="px-4 py-3 border border-white/10 border-b-0 flex items-center gap-2" style={{ background: `${ORANGE}15` }}>
+          <span className="text-sm" style={{ fontFamily: "'Inter', sans-serif", color: "#fff" }}>
+            🎓 Applying with scholarship code:
+          </span>
+          <span className="text-sm font-medium" style={{ fontFamily: "'Inter', sans-serif", color: ORANGE }}>
+            {form.scholarshipCode}
+          </span>
+        </div>
+      )}
       <div className="border border-white/10 mb-px">
+        <FormField label="Scholarship / Promo Code">
+          <Input
+            value={form.scholarshipCode}
+            onChange={(e) => set("scholarshipCode", e.target.value)}
+            placeholder="e.g. SLB-DFL27-2027 (leave blank if none)"
+          />
+        </FormField>
         <FormField label="Full Name *">
           <Input required value={form.fullName} onChange={(e) => set("fullName", e.target.value)} placeholder="e.g. Jean-Paul Mbarga" />
         </FormField>
@@ -455,6 +483,7 @@ function RegistrationForm({ preselect }: { preselect?: string }) {
 export default function TrainingRegistrationPage() {
   const [params] = useSearchParams();
   const course = params.get("course") || undefined;
+  const scholarship = params.get("scholarship") || undefined;
 
   useEffect(() => {
     document.title = "Register for a Course | SLIM BIZ Digital Academy";
@@ -495,6 +524,12 @@ export default function TrainingRegistrationPage() {
               <strong style={{ color: ORANGE }}>{course}</strong>
             </p>
           )}
+          {scholarship && (
+            <p className="mt-2 text-sm" style={{ fontFamily: "'Inter', sans-serif", color: "rgba(255,255,255,0.75)" }}>
+              <span>🎓 Scholarship applied: </span>
+              <strong style={{ color: ORANGE }}>{scholarship}</strong>
+            </p>
+          )}
         </div>
 
         <div className="border border-white/10 overflow-hidden" style={{ background: "rgba(255,255,255,0.03)" }}>
@@ -505,7 +540,7 @@ export default function TrainingRegistrationPage() {
             </p>
           </div>
           <div className="p-6">
-            <RegistrationForm key={course ?? "none"} preselect={course} />
+            <RegistrationForm key={`${course ?? "none"}-${scholarship ?? "none"}`} preselect={course} scholarshipCode={scholarship} />
           </div>
         </div>
 

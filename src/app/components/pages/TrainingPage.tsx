@@ -290,6 +290,18 @@ export default function TrainingPage() {
         </div>
       </section>
 
+      {/* ─── Scholarship banner ────────────────────────────────────────────── */}
+      <Link
+        to="/scholarship-2027"
+        className="block py-3 px-5 text-center group"
+        style={{ background: ORANGE }}
+      >
+        <p className="text-sm text-white" style={{ fontFamily: "'Inter', sans-serif" }}>
+          🎓 <strong>SLIM BIZ DIGITAL FUTURE LEADERS SCHOLARSHIP 2027</strong> — Formez-vous pour seulement 50 000 FCFA.{" "}
+          <span className="underline underline-offset-2 group-hover:no-underline">Découvrir la bourse</span>
+        </p>
+      </Link>
+
       {/* ─── Track tabs (scroll sideways on mobile) ───────────────────────── */}
       <section className="sticky top-16 lg:top-20 z-40 border-b border-border" style={{ background: "var(--background)" }}>
         <div className="max-w-7xl mx-auto px-2 sm:px-5 lg:px-10 flex overflow-x-auto">
