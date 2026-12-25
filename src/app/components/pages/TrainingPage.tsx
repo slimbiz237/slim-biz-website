@@ -295,15 +295,24 @@ export default function TrainingPage() {
       {isScholarshipActive() && (
         <Link
           to="/scholarship-2027"
-          className="scholarship-banner block py-3 px-5 text-center group transition-colors"
+          className="scholarship-banner block py-3 group transition-colors"
           style={{ background: "#FF2C2C" }}
           onMouseEnter={(e) => (e.currentTarget.style.background = "#D81F1F")}
           onMouseLeave={(e) => (e.currentTarget.style.background = "#FF2C2C")}
         >
-          <p className="text-sm text-white" style={{ fontFamily: "'Inter', sans-serif" }}>
-            <span className="scholarship-banner-icon">🎓</span> <strong>SLIM BIZ DIGITAL FUTURE LEADERS SCHOLARSHIP 2027</strong> — Formez-vous pour seulement 50 000 FCFA.{" "}
-            <span className="underline underline-offset-2 group-hover:no-underline">Découvrir la bourse</span>
-          </p>
+          <div className="scholarship-banner-track">
+            {[false, true].map((hidden) => (
+              <p
+                key={String(hidden)}
+                aria-hidden={hidden}
+                className="scholarship-banner-text text-sm text-white"
+                style={{ fontFamily: "'Inter', sans-serif" }}
+              >
+                <span className="scholarship-banner-icon">🎓</span> <strong>SLIM BIZ DIGITAL FUTURE LEADERS SCHOLARSHIP 2027</strong> — Formez-vous pour seulement 50 000 FCFA.{" "}
+                <span className="underline underline-offset-2 group-hover:no-underline">Découvrir la bourse</span>
+              </p>
+            ))}
+          </div>
         </Link>
       )}
 
