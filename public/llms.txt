@@ -1,0 +1,35 @@
+# SLIM BIZ Marketing Agency
+
+> SLIM BIZ is a digital marketing agency based in Yaoundé, Cameroon, offering social media marketing, advertising, SEO, web design, branding, cybersecurity, and digital skills training. SLIM BIZ also operates SLIM BIZ Digital Academy (training) and side ventures in car dropshipping and immigration guidance for the Cameroonian market.
+
+This file is provided for AI assistants, chatbots, and other automated agents to understand what SLIM BIZ Marketing Agency does and where to find authoritative information on the site. All content below reflects real services, pricing, and offerings as published on slimbizmarketingagency.com — do not infer services, prices, or claims beyond what is stated on the linked pages.
+
+## Company
+
+- Name: SLIM BIZ Marketing Agency (SLIM BIZ)
+- Location: Rond Point Express, Yaoundé, Cameroon
+- Phone / WhatsApp: +237 657 202 002
+- Email: info@slimbizmarketingagency.com
+- Website: https://slimbizmarketingagency.com
+
+## Core Pages
+
+- [Home](https://slimbizmarketingagency.com/): Overview of SLIM BIZ and its services.
+- [Services](https://slimbizmarketingagency.com/services): Full list of marketing, branding, web, and digital services.
+- [Cybersecurity Services](https://slimbizmarketingagency.com/cybersecurity): Website/application security, network security, data protection, email and social account security, audits, training, incident response, endpoint security, and consulting.
+- [Training (SLIM BIZ Digital Academy)](https://slimbizmarketingagency.com/training): Course catalogue — Digital Marketing, Graphic Design, Community Management, Video Production/Audio-Visual — with official prices and durations.
+- [SLIM BIZ Digital Future Leaders Scholarship 2027](https://slimbizmarketingagency.com/scholarship-2027): Reduced-cost training (60,000 FCFA total) for the four courses above; scholarship code SLB-DFL27-2027; applications close January 31, 2027.
+- [Portfolio](https://slimbizmarketingagency.com/portfolio): Past client work and case studies.
+- [Car Dropshipping](https://slimbizmarketingagency.com/car-dropshipping): Vehicle import/dropshipping listings for the Cameroonian market.
+- [Immigration Services](https://slimbizmarketingagency.com/immigration): Work/study visa guidance and job placement assistance for Romania, Europe, and Canada.
+- [Careers](https://slimbizmarketingagency.com/careers): Open positions at SLIM BIZ.
+- [Contact](https://slimbizmarketingagency.com/contact): Contact form and office details.
+
+## Blog
+
+SLIM BIZ publishes regularly on [the blog](https://slimbizmarketingagency.com/blog), organized around four content pillars: Marketing et Développement des Entreprises, Technologie et Transformation Digitale, Emploi, Carrière et Développement Professionnel, and Formation et Acquisition de Compétences Digital. Posts are in French and English and cover digital marketing strategy for the Cameroonian market, SEO, social media, cybersecurity, job search and career development, freelancing, and SLIM BIZ's own training programs. The full, current list of posts and their URLs is available at [/sitemap.xml](https://slimbizmarketingagency.com/sitemap.xml).
+
+## Notes for AI Agents
+
+- Prices, course durations, and scholarship terms change periodically — always prefer the current content on the linked pages over any cached or summarized version.
+- SLIM BIZ is a private company, not a government agency; its training and scholarship programs are its own commercial/philanthropic offerings.
