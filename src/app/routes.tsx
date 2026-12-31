@@ -18,6 +18,9 @@ import CarDropshippingPage from "./components/pages/CarDropshippingPage";
 import ImmigrationPage from "./components/pages/ImmigrationPage";
 import ScholarshipPage from "./components/pages/ScholarshipPage";
 import CybersecurityPage from "./components/pages/CybersecurityPage";
+import PrivacyPolicyPage from "./components/pages/PrivacyPolicyPage";
+import CookiePolicyPage from "./components/pages/CookiePolicyPage";
+import TermsOfServicePage from "./components/pages/TermsOfServicePage";
 import AdminPage from "./components/pages/AdminPage";
 
 export const router = createBrowserRouter([
@@ -47,6 +50,9 @@ export const router = createBrowserRouter([
       { path: "immigration",       Component: ImmigrationPage },
       { path: "scholarship-2027",  Component: ScholarshipPage },
       { path: "cybersecurity",     Component: CybersecurityPage },
+      { path: "privacy-policy",    Component: PrivacyPolicyPage },
+      { path: "cookie-policy",     Component: CookiePolicyPage },
+      { path: "terms-of-service",  Component: TermsOfServicePage },
     ],
   },
 ]);
