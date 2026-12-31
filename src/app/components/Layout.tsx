@@ -8,6 +8,7 @@ import { ImageWithFallback } from "@/app/components/figma/ImageWithFallback";
 import logoSrc from "@/imports/Business_logo-1.jpg";
 import { NAVY, ORANGE, NAVY_DARK, ORANGE_HVR, NAVY_MID, SERVICES } from "./shared";
 import { LanguageProvider, useLang, type Lang } from "@/app/contexts/LanguageContext";
+import CookieConsent from "./CookieConsent";
 
 const NAV_LINKS: { label: string; href: string; children?: { label: string; href: string }[] }[] = [
   { label: "Home",         href: "/" },
@@ -377,10 +378,14 @@ function Footer() {
             © 2026 SLIM BIZ SARL · RC/YAO/2025/B/696 · N° TVA M032517649967A · slimbizmarketingagency.com. All rights reserved.
           </p>
           <div className="flex gap-6 text-xs" style={{ fontFamily: "'Inter', sans-serif" }}>
-            {["Privacy Policy", "Cookie Policy", "Terms of Service"].map((l) => (
-              <a key={l} href="#" className="transition-colors"
+            {[
+              { label: "Privacy Policy", href: "/privacy-policy" },
+              { label: "Cookie Policy", href: "/cookie-policy" },
+              { label: "Terms of Service", href: "/terms-of-service" },
+            ].map((l) => (
+              <Link key={l.label} to={l.href} className="transition-colors"
                 onMouseEnter={(e) => (e.currentTarget.style.color = ORANGE)}
-                onMouseLeave={(e) => (e.currentTarget.style.color = "")}>{l}</a>
+                onMouseLeave={(e) => (e.currentTarget.style.color = "")}>{l.label}</Link>
             ))}
           </div>
         </div>
@@ -406,6 +411,7 @@ function LayoutInner() {
       <main><Outlet /></main>
       <Footer />
       <WhatsAppButton />
+      <CookieConsent />
     </div>
   );
 }

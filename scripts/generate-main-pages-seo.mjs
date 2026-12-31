@@ -23,6 +23,9 @@ const ROUTES = {
   "/immigration": "ImmigrationPage.tsx",
   "/scholarship-2027": "ScholarshipPage.tsx",
   "/cybersecurity": "CybersecurityPage.tsx",
+  "/privacy-policy": "PrivacyPolicyPage.tsx",
+  "/cookie-policy": "CookiePolicyPage.tsx",
+  "/terms-of-service": "TermsOfServicePage.tsx",
 }
 
 // Optional per-route preview image for social/WhatsApp link previews.
