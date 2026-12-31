@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { Link, useLocation, Outlet } from "react-router";
 import {
-  Menu, X, Phone, Mail, MapPin, MessageCircle,
+  Menu, X, Phone, Mail, MapPin,
   Facebook, Instagram, Linkedin, Globe, ArrowRight, ChevronDown,
 } from "lucide-react";
 import { ImageWithFallback } from "@/app/components/figma/ImageWithFallback";
@@ -397,9 +397,21 @@ function Footer() {
 function WhatsAppButton() {
   return (
     <a href="https://wa.me/237657202002" target="_blank" rel="noopener noreferrer"
-      className="fixed bottom-6 right-6 z-50 w-14 h-14 flex items-center justify-center shadow-lg transition-transform hover:scale-110"
-      style={{ background: "#25D366" }} title="Chat on WhatsApp">
-      <MessageCircle size={26} className="text-white fill-white" />
+      className="fixed bottom-6 right-6 z-50 flex items-center gap-3 group" title="Chat on WhatsApp">
+      <span
+        className="hidden sm:inline-block px-4 py-2.5 bg-white text-sm shadow-lg whitespace-nowrap transition-transform group-hover:scale-105"
+        style={{ fontFamily: "'Inter', sans-serif", color: "#111B21", borderRadius: "8px" }}
+      >
+        Any Question?
+      </span>
+      <span
+        className="w-14 h-14 shrink-0 rounded-full flex items-center justify-center shadow-lg transition-transform group-hover:scale-110"
+        style={{ background: "#25D366" }}
+      >
+        <svg viewBox="0 0 32 32" width="30" height="30" fill="#fff" aria-hidden="true">
+          <path d="M16.004 3C9.374 3 4 8.374 4 15.004c0 2.472.72 4.864 2.08 6.912L4 29l7.26-2.038a11.94 11.94 0 0 0 4.744.977h.005c6.63 0 12.004-5.374 12.004-12.005C28.013 8.374 22.638 3 16.004 3zm0 21.86h-.004a9.86 9.86 0 0 1-5.024-1.376l-.36-.214-3.73 1.048 1.023-3.692-.235-.38a9.84 9.84 0 0 1-1.51-5.244c0-5.442 4.418-9.86 9.844-9.86 2.63 0 5.102 1.027 6.963 2.89a9.78 9.78 0 0 1 2.883 6.97c0 5.442-4.428 9.858-9.85 9.858zm5.4-7.386c-.296-.148-1.75-.863-2.022-.962-.272-.1-.47-.148-.667.148s-.765.962-.938 1.16c-.173.198-.346.223-.642.075-.296-.149-1.25-.46-2.38-1.47-.879-.784-1.473-1.753-1.646-2.05-.173-.297-.018-.457.13-.605.134-.133.297-.347.445-.52.149-.173.198-.297.297-.495.099-.198.05-.372-.025-.52-.075-.149-.667-1.61-.914-2.205-.241-.58-.486-.502-.667-.511-.173-.009-.371-.011-.569-.011-.198 0-.52.074-.792.372-.272.298-1.04 1.016-1.04 2.478s1.065 2.874 1.213 3.072c.148.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.693.625.711.226 1.358.194 1.869.118.57-.085 1.75-.716 1.997-1.407.247-.692.247-1.285.173-1.409-.074-.124-.272-.198-.569-.347z"/>
+        </svg>
+      </span>
     </a>
   );
 }
