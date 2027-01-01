@@ -190,7 +190,11 @@ function articlePage(template, post, slug) {
   html = replaceMeta(html, "name", "twitter:description", post.excerpt)
   if (image) {
     html = replaceMeta(html, "property", "og:image", image)
+    html = replaceMeta(html, "property", "og:image:width", "1200")
+    html = replaceMeta(html, "property", "og:image:height", "630")
+    html = replaceMeta(html, "property", "og:image:alt", post.title)
     html = replaceMeta(html, "name", "twitter:image", image)
+    html = replaceMeta(html, "name", "twitter:image:alt", post.title)
   }
   html = html.replace(
     "</head>",
